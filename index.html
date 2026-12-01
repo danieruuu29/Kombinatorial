@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kombinatorial - Matematika Diskrit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="hero">
+  <div class="hero-inner">
+    <span class="badge">Matematika Diskrit</span>
+    <h1>Kombinatorial</h1>
+    <p>Belajar seni menghitung: dari kaidah dasar, permutasi, kombinasi, hingga Binomium Newton.</p>
+  </div>
+</div>
+<nav class="menu">
+  <button class="nav-btn active" data-target="teori">📘 Teori & Materi</button>
+  <button class="nav-btn" data-target="kalkulator">🧮 Kalkulator</button>
+  <button class="nav-btn" data-target="soal">✏️ Contoh Soal</button>
+</nav>
+
+<main>
+<!-- MENU 1: TEORI -->
+<section id="teori" class="page active">
+  <div class="toc card">
+    <b>Daftar isi:</b>
+    <a href="#t1">1. Pengantar</a><a href="#t2">2. Kaidah Dasar</a><a href="#t3">3. Faktorial</a>
+    <a href="#t4">4. Permutasi</a><a href="#t5">5. Kombinasi</a><a href="#t6">6. Permutasi vs Kombinasi</a>
+    <a href="#t7">7. Binomium Newton</a><a href="#t8">8. Segitiga Pascal</a><a href="#t9">9. Ringkasan Rumus</a>
+  </div>
+
+  <article class="card" id="t1">
+    <h2><span class="no">1</span>Pengantar Kombinatorial</h2>
+    <p><b>Kombinatorial</b> adalah cabang matematika yang mempelajari <b>pengaturan objek-objek</b>: bagaimana objek dipilih, disusun, dan dihitung banyak kemungkinannya. Pertanyaan khasnya selalu berbentuk <em>"ada berapa cara...?"</em></p>
+    <p>Kombinatorial penting karena dipakai di banyak bidang, misalnya menghitung kemungkinan kata sandi dalam keamanan data, menganalisis kompleksitas algoritma, menyusun jadwal, hingga dasar teori peluang.</p>
+    <p>Dua pertanyaan yang selalu perlu kamu tanyakan sebelum menghitung:</p>
+    <ul>
+      <li><b>Apakah urutan diperhatikan?</b> Jika ya, gunakan <i>permutasi</i>. Jika tidak, gunakan <i>kombinasi</i>.</li>
+      <li><b>Apakah objek boleh berulang?</b> Rumusnya berbeda untuk objek yang boleh dipakai lebih dari sekali.</li>
+    </ul>
+    <div class="contoh"><b>Contoh pengantar.</b> Sebuah restoran menyediakan 5 makanan (nasi goreng, roti, soto ayam, sate, sop) dan 3 minuman (susu, kopi, teh). Jika setiap orang memesan satu makanan dan satu minuman, ada 5 × 3 = <b>15</b> kemungkinan pasangan pesanan.</div>
+  </article>
+
+  <article class="card" id="t2">
+    <h2><span class="no">2</span>Kaidah Dasar Menghitung</h2>
+    <p>Hampir semua rumus kombinatorial bersumber dari dua kaidah ini.</p>
+    <h3>2.1 Kaidah Perkalian (Rule of Product)</h3>
+    <p>Jika percobaan 1 memiliki <i>p</i> hasil yang mungkin dan percobaan 2 memiliki <i>q</i> hasil yang mungkin, maka bila <b>percobaan 1 DAN percobaan 2</b> dilakukan, terdapat:</p>
+    <div class="rumus">p × q hasil</div>
+    <p>Kaidah ini dapat diperluas untuk lebih dari dua percobaan: p₁ × p₂ × p₃ × …</p>
+    <div class="contoh"><b>Contoh.</b> Seorang siswa punya 3 baju dan 2 celana. Banyak cara berpakaian = 3 × 2 = <b>6 cara</b>, sebab ia harus memilih baju <u>dan</u> celana.</div>
+    <h3>2.2 Kaidah Penjumlahan (Rule of Sum)</h3>
+    <p>Bila percobaan 1 memiliki <i>p</i> hasil dan percobaan 2 memiliki <i>q</i> hasil, maka bila <b>percobaan 1 ATAU percobaan 2</b> dilakukan (salah satu saja, tidak bersamaan), terdapat:</p>
+    <div class="rumus">p + q hasil</div>
+    <div class="contoh"><b>Contoh.</b> Untuk pergi ke kampus tersedia 4 pilihan motor atau 3 pilihan mobil. Karena hanya memakai salah satu kendaraan, banyak pilihan = 4 + 3 = <b>7 cara</b>.</div>
+    <div class="tips"><b>💡 Cara membedakan:</b> kata <b>"dan"</b> (kedua tahap harus dilakukan) berarti <b>dikali</b>. Kata <b>"atau"</b> (memilih salah satu) berarti <b>dijumlah</b>.</div>
+  </article>
+
+  <article class="card" id="t3">
+    <h2><span class="no">3</span>Faktorial</h2>
+    <p>Faktorial dari bilangan bulat tidak negatif <i>n</i> adalah hasil kali semua bilangan bulat positif dari 1 sampai n.</p>
+    <div class="rumus">n! = n × (n−1) × (n−2) × … × 2 × 1</div>
+    <div class="contoh"><b>Contoh.</b> 5! = 5 × 4 × 3 × 2 × 1 = <b>120</b>, dan 4! = 24.</div>
+    <p><b>Definisi khusus:</b> 0! = 1. Ini disepakati karena hanya ada satu cara menyusun "tidak ada objek" (yaitu tidak melakukan apa-apa), dan definisi ini membuat rumus permutasi dan kombinasi tetap berlaku saat r = 0 atau r = n.</p>
+    <p><b>Sifat berguna:</b> n! = n × (n−1)!, sehingga bentuk pecahan faktorial bisa disederhanakan. Misalnya 7!/5! = 7 × 6 = 42.</p>
+    <div class="tips"><b>💡 Faktorial tumbuh sangat cepat.</b> 10! = 3.628.800, dan 20! sudah lebih dari 2 triliun kuadriliun. Karena itu kalkulator di website ini memakai BigInt agar hasilnya tetap tepat.</div>
+  </article>
+
+  <article class="card" id="t4">
+    <h2><span class="no">4</span>Permutasi (Urutan Diperhatikan)</h2>
+    <p>Permutasi adalah susunan objek di mana <b>urutan penting</b>, sehingga AB berbeda dengan BA.</p>
+    <h3>4.1 Permutasi r objek dari n objek</h3>
+    <p><b>Penurunan rumus.</b> Untuk mengisi r posisi dari n objek berbeda: posisi pertama punya n pilihan, posisi kedua n−1 pilihan, posisi ketiga n−2 pilihan, dan seterusnya sampai posisi ke-r. Dengan kaidah perkalian:</p>
+    <div class="rumus">P(n, r) = n × (n−1) × … × (n−r+1) = n! / (n−r)!</div>
+    <div class="contoh"><b>Contoh.</b> Dalam lomba dengan 5 peserta, ada berapa susunan juara 1, 2, dan 3? <br>P(5,3) = 5 × 4 × 3 = <b>60 susunan</b>.</div>
+    <p>Jika r = n (semua objek disusun), maka P(n,n) = <b>n!</b>. Contoh: 4 buku di rak dapat disusun dalam 4! = 24 cara.</p>
+    <h3>4.2 Permutasi dengan unsur yang sama</h3>
+    <p>Jika dari n objek terdapat n₁ objek sejenis, n₂ objek sejenis lainnya, dan seterusnya, maka banyak susunan berbeda adalah:</p>
+    <div class="rumus">n! / (n₁! × n₂! × … × nₖ!)</div>
+    <p>Pembaginya diperlukan karena menukar objek yang sama tidak menghasilkan susunan baru.</p>
+    <div class="contoh"><b>Contoh.</b> Huruf pada kata <b>KAKAK</b> terdiri dari 5 huruf dengan K = 3 dan A = 2. Banyak susunan = 5! / (3! × 2!) = 120 / 12 = <b>10 susunan</b>.</div>
+    <h3>4.3 Permutasi siklis (melingkar)</h3>
+    <p>Jika n objek disusun melingkar, susunan yang hanya berbeda karena diputar dianggap sama. Karena itu satu objek dijadikan acuan, dan sisanya disusun bebas:</p>
+    <div class="rumus">P<sub>siklis</sub> = (n−1)!</div>
+    <div class="contoh"><b>Contoh.</b> 4 orang duduk mengelilingi meja bundar: (4−1)! = 3! = <b>6 susunan</b>.</div>
+  </article>
+
+  <article class="card" id="t5">
+    <h2><span class="no">5</span>Kombinasi (Urutan Tidak Diperhatikan)</h2>
+    <p>Kombinasi adalah pemilihan objek di mana <b>urutan tidak penting</b>, sehingga AB sama dengan BA.</p>
+    <h3>5.1 Kombinasi r objek dari n objek</h3>
+    <p><b>Penurunan rumus.</b> Dalam permutasi, setiap pilihan r objek muncul sebanyak r! kali karena urutannya berbeda-beda. Untuk kombinasi, urutan itu dibuang dengan membagi dengan r!:</p>
+    <div class="rumus">C(n, r) = P(n, r) / r! = n! / ((n−r)! × r!)</div>
+    <div class="contoh"><b>Contoh.</b> Memilih 3 orang dari 5 calon untuk menjadi tim (tanpa jabatan): C(5,3) = 5! / (2! × 3!) = <b>10 cara</b>.</div>
+    <p><b>Sifat penting:</b></p>
+    <ul>
+      <li>C(n, r) = C(n, n−r). Memilih 3 orang yang masuk tim sama saja dengan memilih 2 orang yang tidak masuk.</li>
+      <li>C(n, 0) = C(n, n) = 1 dan C(n, 1) = n.</li>
+      <li>C(n, r) = C(n−1, r−1) + C(n−1, r) (dasar Segitiga Pascal).</li>
+    </ul>
+    <h3>5.2 Kombinasi dengan pengulangan</h3>
+    <p>Jika objek boleh dipilih lebih dari sekali, memilih r objek dari n jenis yang tersedia dapat dilakukan dalam:</p>
+    <div class="rumus">C(n + r − 1, r) cara</div>
+    <div class="contoh"><b>Contoh.</b> Membeli 2 scoop es krim dari 3 rasa (boleh rasa sama): C(3+2−1, 2) = C(4,2) = <b>6 cara</b>.</div>
+  </article>
+
+  <article class="card" id="t6">
+    <h2><span class="no">6</span>Permutasi vs Kombinasi</h2>
+    <div class="tabel-wrap"><table>
+      <tr><th></th><th>Permutasi</th><th>Kombinasi</th></tr>
+      <tr><td>Urutan</td><td>Diperhatikan (AB ≠ BA)</td><td>Tidak diperhatikan (AB = BA)</td></tr>
+      <tr><td>Rumus</td><td>n! / (n−r)!</td><td>n! / ((n−r)! r!)</td></tr>
+      <tr><td>Kata kunci soal</td><td>susunan, juara, jabatan, kode, nomor</td><td>memilih, tim, panitia, kelompok</td></tr>
+      <tr><td>Contoh dari 10 orang, ambil 3</td><td>Ketua, sekretaris, bendahara: <b>720</b></td><td>Panitia tanpa jabatan: <b>120</b></td></tr>
+    </table></div>
+    <div class="tips"><b>💡 Uji cepat:</b> tukar posisi dua objek yang terpilih. Jika hasilnya dianggap berbeda, pakai permutasi. Jika dianggap sama, pakai kombinasi.</div>
+  </article>
+
+  <article class="card" id="t7">
+    <h2><span class="no">7</span>Binomium Newton</h2>
+    <p>Binomium Newton memberi cara menjabarkan bentuk (a + b) yang dipangkatkan tanpa mengalikan satu per satu.</p>
+    <div class="rumus">(a + b)ⁿ = Σ C(n, r) · aⁿ⁻ʳ · bʳ, &nbsp; r = 0 sampai n</div>
+    <p><b>Mengapa koefisiennya C(n, r)?</b> Saat (a+b) dikalikan n kali, suku aⁿ⁻ʳbʳ muncul dari memilih b pada r faktor (dan a pada sisanya). Banyak cara memilih r faktor dari n faktor adalah C(n, r).</p>
+    <div class="contoh"><b>Contoh 1.</b> (a+b)³ = C(3,0)a³ + C(3,1)a²b + C(3,2)ab² + C(3,3)b³ <br>= <b>a³ + 3a²b + 3ab² + b³</b></div>
+    <div class="contoh"><b>Contoh 2.</b> (2x + y)³ = 1(2x)³ + 3(2x)²y + 3(2x)y² + y³ <br>= <b>8x³ + 12x²y + 6xy² + y³</b></div>
+    <p><b>Sifat-sifat:</b></p>
+    <ul>
+      <li>Jabaran (a+b)ⁿ memiliki <b>n + 1 suku</b>.</li>
+      <li>Pangkat a turun dari n ke 0, pangkat b naik dari 0 ke n, dan jumlah pangkat tiap suku selalu n.</li>
+      <li>Koefisien simetris, sebab C(n,r) = C(n,n−r).</li>
+      <li>Jumlah semua koefisien = <b>2ⁿ</b> (substitusi a = b = 1).</li>
+    </ul>
+  </article>
+
+  <article class="card" id="t8">
+    <h2><span class="no">8</span>Segitiga Pascal</h2>
+    <p>Segitiga Pascal adalah susunan koefisien binomial dalam bentuk segitiga. Sisi kiri dan kanan selalu bernilai 1, dan setiap bilangan di dalamnya adalah <b>jumlah dua bilangan tepat di atasnya</b>.</p>
+    <pre id="pascal"></pre>
+    <p>Baris ke-n (dimulai dari baris ke-0) berisi koefisien C(n,0), C(n,1), …, C(n,n), sehingga cukup dibaca untuk menjabarkan (a+b)ⁿ.</p>
+    <div class="contoh"><b>Contoh.</b> Baris ke-4 adalah 1, 4, 6, 4, 1, sehingga <br>(x+y)⁴ = <b>x⁴ + 4x³y + 6x²y² + 4xy³ + y⁴</b></div>
+    <div class="tips"><b>💡 Kegunaan:</b> untuk pangkat kecil, Segitiga Pascal lebih cepat daripada menghitung C(n,r) satu per satu. Untuk pangkat besar, gunakan rumus C(n,r).</div>
+  </article>
+
+  <article class="card" id="t9">
+    <h2><span class="no">9</span>Ringkasan Rumus</h2>
+    <div class="tabel-wrap"><table>
+      <tr><th>Konsep</th><th>Rumus</th></tr>
+      <tr><td>Kaidah perkalian</td><td>p × q</td></tr>
+      <tr><td>Kaidah penjumlahan</td><td>p + q</td></tr>
+      <tr><td>Faktorial</td><td>n! = n × (n−1) × … × 1, &nbsp;0! = 1</td></tr>
+      <tr><td>Permutasi</td><td>P(n,r) = n! / (n−r)!</td></tr>
+      <tr><td>Permutasi unsur sama</td><td>n! / (n₁! n₂! … nₖ!)</td></tr>
+      <tr><td>Permutasi siklis</td><td>(n−1)!</td></tr>
+      <tr><td>Kombinasi</td><td>C(n,r) = n! / ((n−r)! r!)</td></tr>
+      <tr><td>Kombinasi dengan pengulangan</td><td>C(n+r−1, r)</td></tr>
+      <tr><td>Binomium Newton</td><td>(a+b)ⁿ = Σ C(n,r) aⁿ⁻ʳ bʳ</td></tr>
+    </table></div>
+  </article>
+</section>
+
+<!-- MENU 2: KALKULATOR -->
+<section id="kalkulator" class="page">
+  <div class="card">
+    <h2>Kalkulator Kombinatorial</h2>
+    <p class="muted">Pilih jenis perhitungan, isi nilainya, lalu klik Hitung.</p>
+    <label for="mode">Jenis perhitungan</label>
+    <select id="mode"></select>
+    <div id="inputs"></div>
+    <button id="hitung" class="primary">Hitung</button>
+    <div id="hasil" class="hasil" hidden></div>
+  </div>
+</section>
+
+<!-- MENU 3: CONTOH SOAL -->
+<section id="soal" class="page">
+  <div class="card">
+    <h2>Contoh Soal</h2>
+    <p class="muted">Coba kerjakan sendiri dulu, lalu klik tombol untuk melihat pembahasan.</p>
+  </div>
+  <div id="daftar-soal"></div>
+</section>
+</main>
+
+<footer>Project Akhir Matematika Diskrit - Kombinatorial</footer>
+<script src="script.js"></script>
+</body>
+</html>
